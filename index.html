@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PISO ONCE - Street Gourmet Experience</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'bg-dark': '#0B1318',
+                        'brand-orange': '#FFA200',
+                        'brand-cream': '#FFECA2',
+                        'brand-black': '#000000',
+                        'brand-white': '#FFFFFF',
+                    },
+                    fontFamily: {
+                        'display': ['"Lilita One"', 'cursive'],
+                        'body': ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Efectos Brutalistas */
+        .text-stroke-black { -webkit-text-stroke: 2px #000000; paint-order: stroke fill; }
+        .block-shadow { box-shadow: 6px 6px 0px 0px #000000; }
+        .block-shadow-sm { box-shadow: 4px 4px 0px 0px #000000; }
+        .block-shadow-white { box-shadow: 6px 6px 0px 0px #FFFFFF; }
+        .block-shadow-orange { box-shadow: 6px 6px 0px 0px #FFA200; }
+        
+        .hover-block-shadow:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px 0px #000000;
+            transition: all 0.2s ease;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Scrollbars y Carruseles */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Fondos */
+        .watermark-bg {
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(255, 162, 0, 0.03) 100px, rgba(255, 162, 0, 0.03) 200px);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 162, 0, 0.2);
+        }
+
+        /* Animaciones */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+        .animate-pulse-soft { animation: pulse-soft 2s infinite; }
+
+        /* Estilo del input range */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 0;
+            background: #FFA200;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 0 0 #000;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #0B1318;
+        }
+
+        /* Transición para el Navbar activo */
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .nav-link.active {
+            color: #FFA200;
+        }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #FFA200;
+            box-shadow: 0 0 10px #FFA200;
+        }
+    </style>
+</head>
+<body class="bg-bg-dark text-brand-white font-body overflow-x-hidden">
+
+    <!-- ================= NAVBAR CON SCROLL SPY ================= -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 bg-bg-dark/95 backdrop-blur-sm border-b-2 border-brand-orange px-6 py-4 flex justify-between items-center transition-all duration-300">
+        <div class="flex items-center gap-4">
+            <span class="font-display text-3xl text-brand-orange tracking-tighter">PISO ONCE</span>
+            <span class="font-body text-xs font-bold bg-brand-orange text-bg-dark px-2 py-1 hidden sm:block">STREET GOURMET</span>
+        </div>
+        
+        <div class="hidden md:flex gap-6 items-center text-sm font-bold uppercase tracking-wider">
+            <a href="#inicio" class="nav-link active">Inicio</a>
+            <a href="#menu" class="nav-link">Menú</a>
+            <a href="#ubicacion" class="nav-link">Ubicación</a>
+            <a href="#nosotros" class="nav-link">Nosotros</a>
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <span class="hidden md:block material-symbols-outlined cursor-pointer hover:text-brand-orange transition-colors">shopping_cart</span>
+            <button class="bg-brand-orange text-bg-dark font-body font-black px-6 py-2 border-2 border-brand-white block-shadow-sm hover:bg-brand-white hover:text-bg-dark transition-all transform active:translate-y-1 text-sm uppercase">
+                Pedir Ahora
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="inicio" class="relative min-h-screen flex flex-col items-center justify-center pt-16 overflow-hidden bg-bg-dark">
+        <div class="absolute inset-0 z-0 opacity-30 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2598&auto=format&fit=crop');"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-bg-dark via-bg-dark/80 to-transparent z-10"></div>
+
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto flex-1 flex flex-col justify-center">
+            <h1 class="font-display text-7xl md:text-9xl text-brand-white text-stroke-black drop-shadow-[8px_8px_0px_rgba(0,0,0,1)] leading-none mb-4">
+                SABOR <br> <span class="text-brand-orange">URBANO</span>
+            </h1>
+            <p class="font-body text-lg md:text-2xl text-brand-cream mb-10 font-bold uppercase tracking-wider">En cada mordisco, la explosión de la calle</p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <span class="bg-bg-dark/60 border border-brand-orange px-4 py-2 text-sm font-bold uppercase flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-orange text-sm">star</span> 4.8 en Google
+                </span>
+                <span class="bg-bg-dark/60 border border-brand-orange px-4 py-2 text-sm font-bold uppercase flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-orange text-sm">delivery_dining</span> Delivery 24/7
+                </span>
+                <span class="bg-bg-dark/60 border border-brand-orange px-4 py-2 text-sm font-bold uppercase flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-orange text-sm">local_fire_department</span> Ingredientes Locales
+                </span>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <button class="bg-brand-orange text-bg-dark text-2xl font-display px-10 py-4 block-shadow hover-lift border-2 border-brand-white uppercase flex items-center gap-2">
+                    <span class="material-symbols-outlined">shopping_cart</span> Pedir Ahora
+                </button>
+                <a href="#menu" class="bg-transparent text-brand-white border-2 border-brand-white px-10 py-4 font-body font-black block-shadow-sm hover:bg-brand-white hover:text-bg-dark transition-all uppercase">
+                    Ver Menú
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center text-brand-white animate-bounce">
+            <span class="text-xs font-bold tracking-widest uppercase opacity-70">Desliza para el fuego</span>
+            <span class="material-symbols-outlined text-4xl fill-icon">expand_more</span>
+        </div>
+    </section>
+
+    <!-- ================= ESTADÍSTICAS & LOGROS ================= -->
+    <section id="stats" class="py-16 bg-brand-orange text-bg-dark border-y-8 border-brand-black relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center relative z-10">
+            <div class="p-4 group cursor-default">
+                <span class="block font-display text-5xl md:text-6xl group-hover:scale-110 transition-transform"><span class="counter" data-target="15000">0</span>K+</span>
+                <span class="font-body font-bold uppercase text-sm">Hamburguesas Vendidas</span>
+            </div>
+            <div class="p-4 group cursor-default">
+                <span class="block font-display text-5xl md:text-6xl group-hover:scale-110 transition-transform"><span class="counter" data-target="4.9">0</span></span>
+                <span class="font-body font-bold uppercase text-sm">Calificación Promedio</span>
+            </div>
+            <div class="p-4 group cursor-default">
+                <span class="block font-display text-5xl md:text-6xl group-hover:scale-110 transition-transform"><span class="counter" data-target="3">0</span></span>
+                <span class="font-body font-bold uppercase text-sm">Locales Activos</span>
+            </div>
+            <div class="p-4 group cursor-default">
+                <span class="block font-display text-5xl md:text-6xl group-hover:scale-110 transition-transform"><span class="counter" data-target="12">0</span></span>
+                <span class="font-body font-bold uppercase text-sm">Salsas Secretas</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENÚ INTERACTIVO ================= -->
+    <section id="menu" class="py-24 bg-brand-cream text-bg-dark watermark-bg relative overflow-hidden">
+        <div class="absolute top-20 -left-20 rotate-[-15deg] text-[200px] font-display text-brand-orange opacity-10 pointer-events-none select-none">PISO ONCE</div>
+        <div class="absolute bottom-20 -right-20 rotate-[15deg] text-[200px] font-display text-brand-orange opacity-10 pointer-events-none select-none">PISO ONCE</div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-6xl md:text-8xl inline-block border-b-8 border-brand-orange pb-2">EL MENÚ</h2>
+                <p class="font-body font-bold text-lg mt-4 uppercase tracking-wider">Elige tu nivel de fuego</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="tab-btn active bg-bg-dark text-brand-white border-2 border-bg-dark px-8 py-3 font-body font-black uppercase block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors" data-target="burgers">Hamburguesas</button>
+                <button class="tab-btn bg-transparent text-bg-dark border-2 border-bg-dark px-8 py-3 font-body font-black uppercase block-shadow-sm hover:bg-bg-dark hover:text-brand-white transition-colors" data-target="crispy">Crispy & Wings</button>
+                <button class="tab-btn bg-transparent text-bg-dark border-2 border-bg-dark px-8 py-3 font-body font-black uppercase block-shadow-sm hover:bg-bg-dark hover:text-brand-white transition-colors" data-target="sides">Bebidas & Lados</button>
+                <button class="tab-btn bg-transparent text-bg-dark border-2 border-bg-dark px-8 py-3 font-body font-black uppercase block-shadow-sm hover:bg-bg-dark hover:text-brand-white transition-colors" data-target="combos">Combos & Eventos</button>
+            </div>
+
+            <!-- Contenido Tabs -->
+            <div class="bg-bg-dark border-4 border-brand-black p-6 md:p-10 block-shadow relative">
+                
+                <!-- Hamburguesas -->
+                <div id="burgers" class="tab-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Items... (Mantener los 6 items anteriores, o duplicar si se desea) -->
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift group flex flex-col">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden relative rounded-sm">
+                            <img src="https://images.unsplash.com/photo-1565299500-2c4d2e6878b5?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <span class="absolute top-2 right-2 bg-brand-orange text-bg-dark font-bold text-xs px-2 py-1 border-2 border-bg-dark">🔥 BEST SELLER</span>
+                            <div class="absolute bottom-2 left-2 bg-bg-dark/80 text-brand-white text-[10px] px-2 py-1 border border-brand-orange">⭐ 4.8</div>
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">Clásica Urbana</h3>
+                        <p class="font-body text-sm mb-4 flex-1">Doble carne angus, queso cheddar, bacon crujiente, y nuestra salsa secreta Piso Once.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <div>
+                                <span class="font-display text-2xl text-brand-orange">$8.50</span>
+                                <span class="block text-xs line-through opacity-50">$10.00</span>
+                            </div>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">add_shopping_cart</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <!-- (Se repiten los 5 items restantes del código anterior) -->
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift group flex flex-col">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden relative rounded-sm">
+                            <img src="https://images.unsplash.com/photo-1586816001966-79b736744398?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">La Bestia</h3>
+                        <p class="font-body text-sm mb-4 flex-1">Tres pisos de carne, queso fundido, pepinillos, cebolla crispy y salsa BBQ.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$12.00</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">add_shopping_cart</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift group flex flex-col">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden relative rounded-sm">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">No-Meat-Urban</h3>
+                        <p class="font-body text-sm mb-4 flex-1">Opción vegetariana con portobello a la parrilla, queso de cabra y pesto casero.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$9.50</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">add_shopping_cart</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift group flex flex-col">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden relative rounded-sm">
+                            <img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">Picante Mexicana</h3>
+                        <p class="font-body text-sm mb-4 flex-1">Carne con jalapeños, guacamole, queso pepper jack y salsa de chipotle.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$11.00</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">add_shopping_cart</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift group flex flex-col">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden relative rounded-sm">
+                            <img src="https://images.unsplash.com/photo-1525059696034-4967a1cb76d5?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">BBQ Americana</h3>
+                        <p class="font-body text-sm mb-4 flex-1">Salsa BBQ ahumada, aros de cebolla fritos, queso cheddar y tocineta.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$10.00</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">add_shopping_cart</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift group flex flex-col">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden relative rounded-sm">
+                            <img src="https://images.unsplash.com/photo-1607016281373-1a37935798bd?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">Tropical Urban</h3>
+                        <p class="font-body text-sm mb-4 flex-1">Piña a la parrilla, jamón, queso mozzarella y salsa teriyaki.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$9.50</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase flex items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">add_shopping_cart</span> Agregar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crispy -->
+                <div id="crispy" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">Crispy House</h3>
+                        <p class="font-body text-sm mb-4">Pechuga empanizada con nuestro mix de especias urbanas y mayonesa de ajo.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$7.50</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase">Agregar</button>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">Alitas Picantes</h3>
+                        <p class="font-body text-sm mb-4">Bañadas en nuestra salsa de fuego. Nivel de picante: 8/10. Con aderezo azul.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$10.00</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase">Agregar</button>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift">
+                        <div class="h-48 bg-bg-dark mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1549057446-9867e04dff40?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display text-3xl mb-2">Tenders de Pollo</h3>
+                        <p class="font-body text-sm mb-4">Tiras de pollo empanizadas, súper crujientes. Acompañadas de miel mostaza.</p>
+                        <div class="flex justify-between items-center mt-auto border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl text-brand-orange">$8.00</span>
+                            <button class="bg-bg-dark text-brand-white px-4 py-2 font-body font-bold text-sm block-shadow-sm hover:bg-brand-orange hover:text-bg-dark transition-colors uppercase">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bebidas -->
+                <div id="sides" class="tab-content hidden grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow flex flex-col items-center text-center hover-lift">
+                        <span class="material-symbols-outlined text-6xl text-brand-orange mb-2">sports_bar</span>
+                        <h3 class="font-display text-3xl mb-2">Birras Frías</h3>
+                        <p class="font-body text-sm mb-4">Artesanales y comerciales. Siempre heladas, porque el calor es para la cocina.</p>
+                        <span class="font-display text-2xl text-brand-orange mt-auto border-t-2 border-bg-dark w-full pt-4">$3.00</span>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow flex flex-col items-center text-center hover-lift">
+                        <span class="material-symbols-outlined text-6xl text-brand-orange mb-2">lunch_dining</span>
+                        <h3 class="font-display text-3xl mb-2">Papas & Dips</h3>
+                        <p class="font-body text-sm mb-4">Papas rústicas con piel, acompañadas de guacamole, queso cheddar o salsa BBQ.</p>
+                        <span class="font-display text-2xl text-brand-orange mt-auto border-t-2 border-bg-dark w-full pt-4">$4.50</span>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow flex flex-col items-center text-center hover-lift">
+                        <span class="material-symbols-outlined text-6xl text-brand-orange mb-2">icecream</span>
+                        <h3 class="font-display text-3xl mb-2">Malteadas</h3>
+                        <p class="font-body text-sm mb-4">De vainilla, chocolate o fresa con crema batida. El postre perfecto para bajar el fuego.</p>
+                        <span class="font-display text-2xl text-brand-orange mt-auto border-t-2 border-bg-dark w-full pt-4">$5.00</span>
+                    </div>
+                </div>
+
+                <!-- Combos & Eventos (NUEVO) -->
+                <div id="combos" class="tab-content hidden grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift">
+                        <h3 class="font-display text-3xl text-brand-orange mb-2">Combo Urban</h3>
+                        <p class="font-body text-sm mb-4">Incluye: 1 Hamburguesa (Clásica o Bestia), 1 Papas medianas y 1 Refresco.</p>
+                        <div class="flex justify-between items-center border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl">$15.00</span>
+                            <span class="bg-brand-orange text-bg-dark px-2 py-1 text-xs font-bold">AHORRAS $3</span>
+                        </div>
+                    </div>
+                    <div class="bg-brand-white p-6 border-4 border-bg-dark block-shadow hover-lift">
+                        <h3 class="font-display text-3xl text-brand-orange mb-2">Combo Fiesta (Para 4)</h3>
+                        <p class="font-body text-sm mb-4">4 Hamburguesas a elección, 2 Papas Grandes, 24 Alitas y 4 Birras.</p>
+                        <div class="flex justify-between items-center border-t-2 border-bg-dark pt-4">
+                            <span class="font-display text-2xl">$45.00</span>
+                            <span class="bg-brand-orange text-bg-dark px-2 py-1 text-xs font-bold">AHORRAS $15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-bg-dark text-brand-white border-4 border-brand-orange px-12 py-4 font-body font-black text-xl uppercase block-shadow hover:scale-105 transition-transform">
+                    Ver Menú Completo (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NUESTROS VALORES (NUEVO) ================= -->
+    <section class="py-24 bg-bg-dark relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-display text-6xl md:text-8xl text-center mb-16 text-brand-orange border-b-8 border-brand-orange inline-block mx-auto pb-2">NUESTROS VALORES</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="group">
+                    <div class="w-32 h-32 mx-auto bg-brand-cream rounded-full flex items-center justify-center text-6xl text-bg-dark border-4 border-brand-orange group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_30px_rgba(255,162,0,0.3)]">
+                        <span class="material-symbols-outlined fill-icon">local_florist</span>
+                    </div>
+                    <h3 class="font-display text-3xl mt-6 mb-2 text-brand-white">Local & Fresco</h3>
+                    <p class="font-body text-sm text-brand-cream/80">Trabajamos directamente con productores locales. Lo que comes, viene de la tierra venezolana.</p>
+                </div>
+                <div class="group">
+                    <div class="w-32 h-32 mx-auto bg-brand-cream rounded-full flex items-center justify-center text-6xl text-bg-dark border-4 border-brand-orange group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_30px_rgba(255,162,0,0.3)]">
+                        <span class="material-symbols-outlined fill-icon">handshake</span>
+                    </div>
+                    <h3 class="font-display text-3xl mt-6 mb-2 text-brand-white">Cocina Abierta</h3>
+                    <p class="font-body text-sm text-brand-cream/80">Nuestra cocina es un escenario. Verás cómo preparamos tu comida con pasión y transparencia.</p>
+                </div>
+                <div class="group">
+                    <div class="w-32 h-32 mx-auto bg-brand-cream rounded-full flex items-center justify-center text-6xl text-bg-dark border-4 border-brand-orange group-hover:scale-110 transition-transform duration-300 group-hover:shadow-[0_0_30px_rgba(255,162,0,0.3)]">
+                        <span class="material-symbols-outlined fill-icon">diversity_3</span>
+                    </div>
+                    <h3 class="font-display text-3xl mt-6 mb-2 text-brand-white">Comunidad</h3>
+                    <p class="font-body text-sm text-brand-cream/80">Somos parte del barrio. Nuestro local es un punto de encuentro para amigos y familias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= UBICACIÓN & MAPA ================= -->
+    <section id="ubicacion" class="py-24 bg-bg-dark relative overflow-hidden border-b-8 border-brand-orange">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <h2 class="font-display text-6xl md:text-8xl text-brand-orange leading-none">DOMINAMOS<br>LA CALLE</h2>
+                <div class="bg-brand-cream text-bg-dark p-6 border-4 border-brand-black block-shadow">
+                    <p class="font-body font-bold text-lg mb-4">📍 Nuestra Central</p>
+                    <p class="font-body text-md">Av. Principal de Las Mercedes, Caracas, Venezuela.</p>
+                    <p class="font-body text-sm opacity-70 mt-1">Esquina de la plaza, local 3.</p>
+                    
+                    <div class="mt-6 grid grid-cols-2 gap-4">
+                        <div class="bg-bg-dark text-brand-white p-3 border-2 border-brand-orange text-center">
+                            <span class="material-symbols-outlined text-brand-orange block text-2xl">timer</span>
+                            <span class="font-bold block">Tiempo</span>
+                            <span class="text-sm">15 - 20 MIN</span>
+                        </div>
+                        <div class="bg-bg-dark text-brand-white p-3 border-2 border-brand-orange text-center">
+                            <span class="material-symbols-outlined text-brand-orange block text-2xl">delivery_dining</span>
+                            <span class="font-bold block">Repartidores</span>
+                            <span class="text-sm">4 Activos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-panel p-6 border border-brand-orange/30">
+                    <h4 class="font-body font-black uppercase mb-2 text-brand-orange">Horario de Fuego</h4>
+                    <div class="grid grid-cols-2 gap-2 text-sm">
+                        <span class="opacity-70">Lun - Jue:</span> <span class="font-bold">5:00 PM - 11:00 PM</span>
+                        <span class="opacity-70">Vie - Sab:</span> <span class="font-bold">5:00 PM - 2:00 AM</span>
+                        <span class="opacity-70">Domingo:</span> <span class="font-bold">Cerrado (Descanso)</span>
+                    </div>
+                </div>
+
+                <button class="bg-brand-white text-bg-dark px-8 py-4 font-body font-black border-2 border-brand-orange block-shadow-orange hover:scale-105 transition-transform uppercase w-full lg:w-auto flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined">map</span> Abrir en Google Maps
+                </button>
+            </div>
+
+            <div class="h-[400px] lg:h-[500px] bg-brand-cream border-4 border-brand-black block-shadow relative z-10">
+                <div id="map" class="w-full h-full z-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NOSOTROS ================= -->
+    <section id="nosotros" class="py-24 bg-brand-cream text-bg-dark">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="font-display text-6xl md:text-8xl text-center mb-16 text-bg-dark border-b-8 border-brand-orange inline-block mx-auto pb-2">NUESTRA HISTORIA</h2>
+
+            <!-- Línea de Tiempo -->
+            <div class="relative flex justify-between items-center overflow-x-auto hide-scrollbar px-4 pb-12 gap-8 snap-x">
+                <div class="flex-shrink-0 w-48 text-center group snap-center">
+                    <div class="w-20 h-20 bg-bg-dark text-brand-white rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-brand-orange group-hover:scale-110 transition-transform">
+                        <span class="font-display text-xl">2019</span>
+                    </div>
+                    <h4 class="font-body font-black uppercase text-sm">La Chispa</h4>
+                    <p class="font-body text-xs opacity-80">Abrimos con 3 recetas y un sueño.</p>
+                </div>
+                <div class="flex-shrink-0 w-48 text-center group snap-center">
+                    <div class="w-20 h-20 bg-bg-dark text-brand-white rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-brand-orange group-hover:scale-110 transition-transform">
+                        <span class="font-display text-xl">2021</span>
+                    </div>
+                    <h4 class="font-body font-black uppercase text-sm">Expansión</h4>
+                    <p class="font-body text-xs opacity-80">Llegamos a 3 zonas de la ciudad.</p>
+                </div>
+                <div class="flex-shrink-0 w-48 text-center group snap-center">
+                    <div class="w-20 h-20 bg-brand-orange text-bg-dark rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-bg-dark scale-110 group-hover:scale-125 transition-transform">
+                        <span class="font-display text-xl">HOY</span>
+                    </div>
+                    <h4 class="font-body font-black uppercase text-sm">Referente</h4>
+                    <p class="font-body text-xs opacity-80">Favoritos del street gourmet local.</p>
+                </div>
+                <div class="flex-shrink-0 w-48 text-center group snap-center">
+                    <div class="w-20 h-20 bg-transparent border-4 border-dashed border-bg-dark/40 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:border-brand-orange transition-colors">
+                        <span class="font-display text-xl text-bg-dark/40 group-hover:text-brand-orange">?</span>
+                    </div>
+                    <h4 class="font-body font-black uppercase text-sm opacity-50">Futuro</h4>
+                    <p class="font-body text-xs opacity-50">Más fuego y nuevos horizontes.</p>
+                </div>
+            </div>
+
+            <!-- Carrusel -->
+            <h3 class="font-display text-4xl text-center mt-12 mb-8 uppercase">SÍGUENOS @PISOONCE</h3>
+            <div class="relative w-full overflow-hidden mb-12">
+                <div class="flex gap-4 animate-marquee w-max">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=600&auto=format&fit=crop" class="w-64 h-64 object-cover border-4 border-bg-dark block-shadow-sm flex-shrink-0">
+                </div>
+            </div>
+
+            <!-- Testimonios (NUEVO) -->
+            <div class="mt-20">
+                <h3 class="font-display text-4xl text-center mb-8 uppercase">La gente opina</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-bg-dark text-brand-white p-6 border-4 border-brand-orange block-shadow hover-lift">
+                        <div class="flex items-center gap-2 text-brand-orange mb-4">
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                        </div>
+                        <p class="font-body text-sm italic mb-4">"¡La mejor hamburguesa de Caracas! El sabor de la carne es increíble y la salsa secreta es adictiva."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-bg-dark font-bold">M</div>
+                            <span class="font-body font-bold text-sm">María G.</span>
+                        </div>
+                    </div>
+                    <div class="bg-bg-dark text-brand-white p-6 border-4 border-brand-orange block-shadow hover-lift">
+                        <div class="flex items-center gap-2 text-brand-orange mb-4">
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                        </div>
+                        <p class="font-body text-sm italic mb-4">"El ambiente es brutal. Me encanta ver cómo cocinan. Las papas rústicas son un 10/10."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-bg-dark font-bold">J</div>
+                            <span class="font-body font-bold text-sm">Jorge R.</span>
+                        </div>
+                    </div>
+                    <div class="bg-bg-dark text-brand-white p-6 border-4 border-brand-orange block-shadow hover-lift">
+                        <div class="flex items-center gap-2 text-brand-orange mb-4">
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm fill-icon">star</span>
+                            <span class="material-symbols-outlined text-sm">star</span>
+                        </div>
+                        <p class="font-body text-sm italic mb-4">"La opción vegetariana me sorprendió. Muy buen sabor y atención al cliente. Volveré."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-orange flex items-center justify-center text-bg-dark font-bold">L</div>
+                            <span class="font-body font-bold text-sm">Laura P.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog -->
+            <div class="mt-20">
+                <h3 class="font-display text-4xl text-center mb-8 uppercase">Recetas de la Casa</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-bg-dark text-brand-white p-6 border-4 border-brand-orange block-shadow flex flex-col md:flex-row gap-6 hover-lift">
+                        <div class="w-full md:w-1/3 h-32 md:h-auto bg-brand-white overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1596649299486-4c4b71bc1cd0?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full md:w-2/3 flex flex-col justify-center">
+                            <h4 class="font-display text-2xl text-brand-orange mb-2">Salsa Secreta Piso Once</h4>
+                            <p class="font-body text-sm opacity-80 mb-4">Descubre los ingredientes que hacen única nuestra salsa. Un toque de picante y ahumado.</p>
+                            <a href="#" class="text-brand-orange font-bold uppercase text-xs hover:underline">Leer más →</a>
+                        </div>
+                    </div>
+                    <div class="bg-bg-dark text-brand-white p-6 border-4 border-brand-orange block-shadow flex flex-col md:flex-row gap-6 hover-lift">
+                        <div class="w-full md:w-1/3 h-32 md:h-auto bg-brand-white overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-full md:w-2/3 flex flex-col justify-center">
+                            <h4 class="font-display text-2xl text-brand-orange mb-2">Cómo hacer papas rústicas</h4>
+                            <p class="font-body text-sm opacity-80 mb-4">El secreto está en el doble fritado y el toque de sal marina. Crujientes por fuera, suaves por dentro.</p>
+                            <a href="#" class="text-brand-orange font-bold uppercase text-xs hover:underline">Leer más →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACTO & RESERVAS ================= -->
+    <section id="contacto" class="py-24 bg-bg-dark border-t-8 border-brand-orange">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div>
+                <h2 class="font-display text-6xl text-brand-cream mb-8">HABLEMOS<br>DE FUEGO</h2>
+                <p class="font-body text-md opacity-70 mb-6">¿Tienes una pregunta, quieres hacer una reserva para un grupo grande o simplemente quieres decirnos lo mucho que te gusta nuestro pollo?</p>
+                
+                <form class="space-y-6">
+                    <div>
+                        <label class="block font-body font-bold text-brand-white text-xs uppercase mb-1">Tu Nombre</label>
+                        <input type="text" class="w-full bg-brand-white border-4 border-bg-dark p-4 font-body focus:border-brand-orange focus:outline-none block-shadow-sm" placeholder="Juan Pérez">
+                    </div>
+                    <div>
+                        <label class="block font-body font-bold text-brand-white text-xs uppercase mb-1">Tu Email</label>
+                        <input type="email" class="w-full bg-brand-white border-4 border-bg-dark p-4 font-body focus:border-brand-orange focus:outline-none block-shadow-sm" placeholder="juan@correo.com">
+                    </div>
+                    <div>
+                        <label class="block font-body font-bold text-brand-white text-xs uppercase mb-1">Mensaje / Reserva</label>
+                        <textarea class="w-full bg-brand-white border-4 border-bg-dark p-4 font-body focus:border-brand-orange focus:outline-none block-shadow-sm" rows="4" placeholder="Quiero reservar para 10 personas el sábado a las 8pm..."></textarea>
+                    </div>
+                    
+                    <div class="p-6 bg-brand-cream border-4 border-bg-dark block-shadow-sm">
+                        <label class="block font-body font-black text-bg-dark uppercase mb-2">¿Qué tan picante fue tu visita?</label>
+                        <div class="flex justify-between items-center gap-2 text-4xl text-bg-dark">
+                            <span class="cursor-pointer hover:text-brand-orange transition-colors material-symbols-outlined fill-icon">local_fire_department</span>
+                            <span class="cursor-pointer hover:text-brand-orange transition-colors material-symbols-outlined fill-icon">local_fire_department</span>
+                            <span class="cursor-pointer hover:text-brand-orange transition-colors material-symbols-outlined fill-icon">local_fire_department</span>
+                            <span class="cursor-pointer hover:text-brand-orange transition-colors material-symbols-outlined fill-icon">local_fire_department</span>
+                            <span class="cursor-pointer hover:text-brand-orange transition-colors material-symbols-outlined fill-icon">local_fire_department</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-orange text-bg-dark py-6 font-body font-black text-2xl uppercase block-shadow border-2 border-brand-white hover:bg-brand-white transition-all">
+                        ENVIAR MENSAJE
+                    </button>
+                </form>
+            </div>
+
+            <div class="space-y-12">
+                <div>
+                    <h3 class="font-display text-4xl text-brand-cream mb-8 uppercase">Preguntas Urbanas</h3>
+                    <div class="space-y-4">
+                        <details class="group bg-brand-white border-4 border-bg-dark p-4 block-shadow-sm cursor-pointer">
+                            <summary class="font-body font-black text-bg-dark flex justify-between items-center uppercase">
+                                ¿Hacen envíos a toda la ciudad?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                            </summary>
+                            <p class="mt-4 font-body text-sm text-bg-dark/80">Llegamos a casi todos los rincones. Si el GPS te encuentra, nosotros también. Zonas remotas pueden tener un cargo extra.</p>
+                        </details>
+                        <details class="group bg-brand-white border-4 border-bg-dark p-4 block-shadow-sm cursor-pointer">
+                            <summary class="font-body font-black text-bg-dark flex justify-between items-center uppercase">
+                                ¿Tienen opciones vegetarianas?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                            </summary>
+                            <p class="mt-4 font-body text-sm text-bg-dark/80">¡Sí! Nuestra 'No-Meat-Urban' es legendaria. También tenemos opciones de ensaladas y papas.</p>
+                        </details>
+                        <details class="group bg-brand-white border-4 border-bg-dark p-4 block-shadow-sm cursor-pointer">
+                            <summary class="font-body font-black text-bg-dark flex justify-between items-center uppercase">
+                                ¿Se puede reservar para grupos?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                            </summary>
+                            <p class="mt-4 font-body text-sm text-bg-dark/80">Escríbenos directamente por WhatsApp o llena el formulario de contacto para coordinar tu tripulación. Aceptamos grupos de hasta 20 personas.</p>
+                        </details>
+                        <details class="group bg-brand-white border-4 border-bg-dark p-4 block-shadow-sm cursor-pointer">
+                            <summary class="font-body font-black text-bg-dark flex justify-between items-center uppercase">
+                                ¿Aceptan tarjetas de crédito?
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                            </summary>
+                            <p class="mt-4 font-body text-sm text-bg-dark/80">Sí, aceptamos todas las tarjetas principales, efectivo y pagos móviles (Pago Móvil / Zelle).</p>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 border border-brand-orange/30 text-center">
+                    <h4 class="font-display text-3xl text-brand-orange mb-2">Únete al equipo</h4>
+                    <p class="font-body text-sm mb-4 opacity-80">¿Eres apasionado por la cocina y el servicio? Piso Once está buscando nuevos talentos para su equipo de fuego.</p>
+                    <button class="bg-brand-cream text-bg-dark px-6 py-3 font-body font-black uppercase block-shadow-sm border-2 border-brand-white hover:bg-brand-orange transition-colors">
+                        Ver vacantes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER MEGA ================= -->
+    <footer class="bg-bg-dark/95 text-brand-white py-16 px-6 border-t-4 border-brand-orange">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 text-center md:text-left">
+            <div>
+                <span class="font-display text-4xl text-brand-orange block mb-4">PISO ONCE</span>
+                <span class="font-body text-xs opacity-60 block mb-4">© 2024 - STREET GOURMET. ALL RIGHTS RESERVED.</span>
+                <div class="flex justify-center md:justify-start gap-4 text-brand-orange">
+                    <a href="#" class="hover:text-brand-white transition-colors">FB</a>
+                    <a href="#" class="hover:text-brand-white transition-colors">IG</a>
+                    <a href="#" class="hover:text-brand-white transition-colors">TW</a>
+                    <a href="#" class="hover:text-brand-white transition-colors">TT</a>
+                </div>
+            </div>
+            
+            <div>
+                <h5 class="font-body font-black uppercase text-sm mb-4 text-brand-orange">Mapa del Sitio</h5>
+                <div class="flex flex-col gap-2 text-sm">
+                    <a href="#inicio" class="hover:text-brand-orange transition-colors">Inicio</a>
+                    <a href="#menu" class="hover:text-brand-orange transition-colors">Menú</a>
+                    <a href="#ubicacion" class="hover:text-brand-orange transition-colors">Ubicación</a>
+                    <a href="#nosotros" class="hover:text-brand-orange transition-colors">Nosotros</a>
+                    <a href="#contacto" class="hover:text-brand-orange transition-colors">Contacto</a>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="font-body font-black uppercase text-sm mb-4 text-brand-orange">Legal</h5>
+                <div class="flex flex-col gap-2 text-sm">
+                    <a href="#" class="hover:text-brand-orange transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-brand-orange transition-colors">Términos de Servicio</a>
+                    <a href="#" class="hover:text-brand-orange transition-colors">Política de Cookies</a>
+                </div>
+            </div>
+            
+            <div>
+                <h5 class="font-body font-black uppercase text-sm mb-4 text-brand-orange">Contacto Directo</h5>
+                <div class="flex flex-col gap-2 text-sm">
+                    <span class="opacity-80">📞 +58 424-8550260</span>
+                    <span class="opacity-80">✉️ hola@pisoonce.com</span>
+                </div>
+                <div class="mt-4 bg-white p-2 rounded-sm border-2 border-brand-black w-fit mx-auto md:mx-0">
+                    <div class="w-20 h-20 bg-grid-pattern" style="background: repeating-linear-gradient(45deg, #000 0px, #000 2px, #fff 2px, #fff 4px);"></div>
+                </div>
+                <span class="text-[10px] uppercase font-bold mt-2 opacity-70 block">Escanea el menú</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= BOTÓN FLOTANTE WHATSAPP ================= -->
+    <a href="https://wa.me/584248550260" target="_blank" class="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform border-2 border-brand-white animate-pulse-soft">
+        <span class="material-symbols-outlined text-3xl fill-icon">chat</span>
+    </a>
+
+    <!-- ================= AVISO DE COOKIES ================= -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full z-50 bg-bg-dark border-t-4 border-brand-orange p-4 flex flex-col md:flex-row justify-between items-center gap-4 transition-transform transform translate-y-0">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-brand-orange">cookie</span>
+            <p class="text-sm">Usamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra política de cookies.</p>
+        </div>
+        <div class="flex gap-4">
+            <button id="cookie-accept" class="bg-brand-orange text-bg-dark px-4 py-2 font-bold text-xs uppercase block-shadow-sm hover:bg-brand-white transition-colors">Aceptar</button>
+            <button id="cookie-dismiss" class="bg-transparent border border-brand-white px-4 py-2 text-xs uppercase hover:bg-brand-white hover:text-bg-dark transition-colors">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script>
+        // 1. Mapa
+        document.addEventListener('DOMContentLoaded', function() {
+            var map = L.map('map').setView([10.4806, -66.9036], 14);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            var customIcon = L.divIcon({
+                className: 'custom-div-icon',
+                html: `<div class="bg-brand-orange text-bg-dark rounded-full w-12 h-12 flex items-center justify-center border-4 border-bg-dark font-display text-xl shadow-lg">🔥</div>`,
+                iconSize: [48, 48],
+                iconAnchor: [24, 48]
+            });
+
+            L.marker([10.4806, -66.9036], {icon: customIcon}).addTo(map)
+                .bindPopup('<b>PISO ONCE</b><br>Av. Las Mercedes, Caracas.');
+        });
+
+        // 2. Tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => {
+                        t.classList.remove('active', 'bg-bg-dark', 'text-brand-white', 'border-bg-dark');
+                        t.classList.add('bg-transparent', 'text-bg-dark');
+                    });
+                    this.classList.remove('bg-transparent', 'text-bg-dark');
+                    this.classList.add('active', 'bg-bg-dark', 'text-brand-white', 'border-bg-dark');
+                    contents.forEach(c => c.classList.add('hidden'));
+                    const targetId = this.getAttribute('data-target');
+                    document.getElementById(targetId).classList.remove('hidden');
+                });
+            });
+        });
+
+        // 3. Scroll Spy (Navbar Activo)
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 150;
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // 4. Contadores Animados (Intersection Observer)
+        document.addEventListener('DOMContentLoaded', function() {
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const updateCount = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText;
+                            const inc = target / speed;
+
+                            if (count < target) {
+                                counter.innerText = Math.ceil(count + inc);
+                                setTimeout(updateCount, 20);
+                            } else {
+                                counter.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        });
+
+        // 5. Interacciones y Cookies
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'translateY(4px) scale(0.98)';
+            });
+            btn.addEventListener('mouseup', () => { btn.style.transform = ''; });
+            btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const cookieBanner = document.getElementById('cookie-banner');
+        document.getElementById('cookie-accept').addEventListener('click', () => {
+            cookieBanner.style.transform = 'translateY(100%)';
+            setTimeout(() => cookieBanner.style.display = 'none', 300);
+        });
+        document.getElementById('cookie-dismiss').addEventListener('click', () => {
+            cookieBanner.style.transform = 'translateY(100%)';
+            setTimeout(() => cookieBanner.style.display = 'none', 300);
+        });
+    </script>
+</body>
+</html>
